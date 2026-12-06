@@ -2,9 +2,9 @@ name: Ops CI Quality Gate & Health Report
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   validate-and-report:
@@ -13,5 +13,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Run initial check
-        run: echo "Initial dummy pipeline"
+      - name: Stage 1 — Run CI Quality Gate
+        run: ./scripts/check_repo.bash
+
+      - name: Stage 2 — Generate Service Health Report
+        run: |
+          ./scripts/generate_report.bash data > REPORT.md
+          cat REPORT.md
+          cat REPORT.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Stage 3 — Upload Report Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: service-health-report
+          path: REPORT.md

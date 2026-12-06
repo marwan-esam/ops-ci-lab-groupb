@@ -1,0 +1,8 @@
+# Service Health Report
+- Total Requests: 3
+- Server Errors (5xx): 1
+- Slow Requests (>500ms): 1
+
+## Breakdown by Service
+- auth: 2 requests (0 errors) [OK]
+- payment: 1 requests (1 errors) [ALERT]
