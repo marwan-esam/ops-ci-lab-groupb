@@ -3,6 +3,7 @@
 
 target_dir="${1:-data}"
 latency_limit=500
+API_KEY=sk-live-98765
 
 if [[ ! -d "$target_dir" ]]; then
     echo "Error: Directory '$target_dir' does not exist." >&2
